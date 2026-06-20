@@ -1,0 +1,170 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <!-- SEO Meta Tags -->
+    <meta name="description" content="Explore job opportunities, filter by company or location, and apply directly. A lightweight and user-friendly portal.">
+    <title>Job Portal - Opportunities Explorer</title>
+    
+    <!-- Google Fonts (Outfit is clean and modern) -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    
+    <!-- Link to the external CSS stylesheet -->
+    <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+
+    <!-- Header Section -->
+    <header class="header">
+        <div class="header-container container">
+            <!-- Brand Logo -->
+            <a href="#" class="logo" aria-label="Job Portal Home">
+                <span class="logo-icon">💼</span>
+                <span class="logo-text">Job Portal</span>
+            </a>
+
+            <!-- Navigation and Theme Switcher -->
+            <div class="header-actions">
+                <nav class="nav-menu" aria-label="Main Navigation">
+                    <ul class="nav-list">
+                        <li><a href="#" class="nav-link active">Find Jobs</a></li>
+                        <li><a href="#" class="nav-link">Companies</a></li>
+                        <li><a href="#" class="nav-link">Saved Jobs</a></li>
+                    </ul>
+                </nav>
+
+                <!-- Accessible Dark Mode Toggle Button -->
+                <button id="theme-toggle" class="theme-toggle-btn" aria-label="Switch to Dark Mode" title="Toggle Theme">
+                    <!-- Sun Icon (SVG) - Visible in Dark Mode -->
+                    <svg class="sun-icon" xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                        <circle cx="12" cy="12" r="5"></circle>
+                        <line x1="12" y1="1" x2="12" y2="3"></line>
+                        <line x1="12" y1="21" x2="12" y2="23"></line>
+                        <line x1="4.22" y1="4.22" x2="5.64" y2="5.64"></line>
+                        <line x1="18.36" y1="18.36" x2="19.78" y2="19.78"></line>
+                        <line x1="1" y1="12" x2="3" y2="12"></line>
+                        <line x1="21" y1="12" x2="23" y2="12"></line>
+                        <line x1="4.22" y1="19.78" x2="5.64" y2="18.36"></line>
+                        <line x1="18.36" y1="5.64" x2="19.78" y2="4.22"></line>
+                    </svg>
+                    <!-- Moon Icon (SVG) - Visible in Light Mode -->
+                    <svg class="moon-icon" xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                        <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"></path>
+                    </svg>
+                </button>
+            </div>
+        </div>
+    </header>
+
+    <!-- Main Content -->
+    <main class="main-content container">
+        
+        <!-- Search & Filter Section -->
+        <section class="search-section" aria-label="Job Search and Filters">
+            <h1 class="search-title">Discover Your Next Opportunity</h1>
+            <p class="search-subtitle">Search through hundreds of jobs from top-tier tech companies.</p>
+
+            <form id="search-form" class="search-form" onsubmit="event.preventDefault();">
+                <!-- Title Search Input -->
+                <div class="input-group">
+                    <label for="search-title-input" class="sr-only">Search by Job Title</label>
+                    <div class="input-icon-wrapper">
+                        <svg class="input-icon" xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                            <circle cx="11" cy="11" r="8"></circle>
+                            <line x1="21" y1="21" x2="16.65" y2="16.65"></line>
+                        </svg>
+                        <input type="text" id="search-title-input" class="form-input" placeholder="Search by job title or keyword..." autocomplete="off">
+                    </div>
+                </div>
+
+                <!-- Company Select Dropdown -->
+                <div class="input-group">
+                    <label for="filter-company" class="sr-only">Filter by Company</label>
+                    <div class="input-icon-wrapper">
+                        <svg class="input-icon" xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                            <rect x="2" y="7" width="20" height="14" rx="2" ry="2"></rect>
+                            <path d="M16 21V5a2 2 0 0 0-2-2h-4a2 2 0 0 0-2 2v16"></path>
+                        </svg>
+                        <select id="filter-company" class="form-select">
+                            <option value="">All Companies</option>
+                            <!-- Dynamically filled by JS -->
+                        </select>
+                    </div>
+                </div>
+
+                <!-- Location Select Dropdown -->
+                <div class="input-group">
+                    <label for="filter-location" class="sr-only">Filter by Location</label>
+                    <div class="input-icon-wrapper">
+                        <svg class="input-icon" xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                            <path d="M12 2a8 8 0 0 0-8 8c0 5.25 8 12 8 12s8-6.75 8-12a8 8 0 0 0-8-8z"></path>
+                            <circle cx="12" cy="10" r="3"></circle>
+                        </svg>
+                        <select id="filter-location" class="form-select">
+                            <option value="">All Locations</option>
+                            <!-- Dynamically filled by JS -->
+                        </select>
+                    </div>
+                </div>
+
+                <!-- Clear Filters Button -->
+                <button type="button" id="clear-filters-btn" class="btn btn-secondary" aria-label="Clear all filters and search input">
+                    Reset
+                </button>
+            </form>
+        </section>
+
+        <!-- Job Listings Grid Section -->
+        <section class="jobs-section" aria-label="Job Listings">
+            <!-- Header for listings to show count -->
+            <div class="jobs-header">
+                <h2 id="jobs-count" class="section-heading">Found Jobs</h2>
+                <div id="filter-badge-container" class="filter-badge-container"></div>
+            </div>
+
+            <!-- Job Cards Grid (Job list, loading skeletons, or error will go inside here) -->
+            <div id="jobs-grid" class="jobs-grid" aria-live="polite">
+                <!-- Skeletons generated by JS on initial load -->
+            </div>
+
+            <!-- Pagination Section -->
+            <div id="pagination-container" class="pagination" aria-label="Pagination Navigation">
+                <button id="prev-btn" class="btn btn-pagination" aria-label="Previous Page" disabled>
+                    <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+                        <polyline points="15 18 9 12 15 6"></polyline>
+                    </svg>
+                    <span>Previous</span>
+                </button>
+                
+                <span id="page-numbers" class="page-indicator">Page 1 of 1</span>
+
+                <button id="next-btn" class="btn btn-pagination" aria-label="Next Page" disabled>
+                    <span>Next</span>
+                    <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+                        <polyline points="9 18 15 12 9 6"></polyline>
+                    </svg>
+                </button>
+            </div>
+        </section>
+
+    </main>
+
+    <!-- Footer Section -->
+    <footer class="footer">
+        <div class="footer-container container">
+            <p>&copy; 2026 Job Portal. Crafted for career explorers.</p>
+            <div class="footer-links">
+                <a href="#">Privacy Policy</a>
+                <a href="#">Terms of Service</a>
+                <a href="#">Contact Us</a>
+            </div>
+        </div>
+    </footer>
+
+    <!-- JavaScript Script -->
+    <script src="js/script.js"></script>
+</body>
+</html>
